@@ -1,0 +1,18 @@
+USE provisioning;
+SET autocommit=0;
+
+ALTER TABLE autoprov_devices CHANGE COLUMN bootstrap_method bootstrap_method ENUM('http','redirect_panasonic','redirect_yealink','redirect_polycom','redirect_snom','redirect_grandstream','redirect_ale','none','redirect_grandstream_gdms') NULL DEFAULT 'http';
+
+ALTER TABLE autoprov_sync_parameters CHANGE COLUMN bootstrap_method bootstrap_method ENUM('http','redirect_panasonic','redirect_yealink','redirect_polycom','redirect_snom','redirect_grandstream','redirect_grandstream_gdms') NULL DEFAULT 'http';
+
+ALTER TABLE autoprov_sync_parameters CHANGE COLUMN parameter_name parameter_name ENUM('sync_uri','sync_method','sync_params','security_handler','profile','cid','key','product_family','client_id','client_secret','server','org_id','site_id') NULL DEFAULT NULL;
+
+INSERT INTO autoprov_sync_parameters (bootstrap_method,parameter_name,parameter_constraint) VALUES ('redirect_grandstream_gdms','client_id','');
+INSERT INTO autoprov_sync_parameters (bootstrap_method,parameter_name,parameter_constraint) VALUES ('redirect_grandstream_gdms','client_secret','');
+INSERT INTO autoprov_sync_parameters (bootstrap_method,parameter_name,parameter_constraint) VALUES ('redirect_grandstream_gdms','server','');
+INSERT INTO autoprov_sync_parameters (bootstrap_method,parameter_name,parameter_constraint) VALUES ('redirect_grandstream_gdms','org_id','');
+INSERT INTO autoprov_sync_parameters (bootstrap_method,parameter_name,parameter_constraint) VALUES ('redirect_grandstream_gdms','site_id','');
+
+ALTER TABLE autoprov_field_devices ADD COLUMN serial_number varchar(64) DEFAULT NULL;
+
+COMMIT;

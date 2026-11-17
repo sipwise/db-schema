@@ -80,7 +80,7 @@ CREATE TABLE `autoprov_devices` (
   `mac_image` mediumblob DEFAULT NULL,
   `mac_image_type` varchar(32) DEFAULT NULL,
   `num_lines` int(5) unsigned DEFAULT NULL,
-  `bootstrap_method` enum('http','redirect_panasonic','redirect_yealink','redirect_polycom','redirect_snom','redirect_grandstream','redirect_ale','none') DEFAULT 'http',
+  `bootstrap_method` enum('http','redirect_panasonic','redirect_yealink','redirect_polycom','redirect_snom','redirect_grandstream','redirect_ale','none','redirect_grandstream_gdms') DEFAULT 'http',
   `bootstrap_uri` varchar(255) DEFAULT '',
   `type` enum('phone','extension') DEFAULT 'phone',
   `extensions_num` tinyint(3) unsigned DEFAULT NULL,
@@ -121,6 +121,7 @@ CREATE TABLE `autoprov_field_devices` (
   `insecure_transfer` tinyint(1) NOT NULL DEFAULT 0,
   `station_name` varchar(255) NOT NULL,
   `encryption_key` varchar(255) DEFAULT NULL,
+  `serial_number` varchar(64) DEFAULT NULL,
   PRIMARY KEY (`id`),
   UNIQUE KEY `uk_identifier_idx` (`identifier`),
   KEY `fk_fdev_subscriber_idx` (`contract_id`),
@@ -194,12 +195,12 @@ CREATE TABLE `autoprov_sync` (
 /*!40101 SET character_set_client = utf8mb4 */;
 CREATE TABLE `autoprov_sync_parameters` (
   `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
-  `bootstrap_method` enum('http','redirect_panasonic','redirect_yealink','redirect_polycom','redirect_snom','redirect_grandstream') DEFAULT 'http',
-  `parameter_name` enum('sync_uri','sync_method','sync_params','security_handler','profile','cid','key','product_family') DEFAULT NULL,
+  `bootstrap_method` enum('http','redirect_panasonic','redirect_yealink','redirect_polycom','redirect_snom','redirect_grandstream','redirect_grandstream_gdms') DEFAULT 'http',
+  `parameter_name` enum('sync_uri','sync_method','sync_params','security_handler','profile','cid','key','product_family','client_id','client_secret','server','org_id','site_id') DEFAULT NULL,
   `parameter_constraint` varchar(255) DEFAULT NULL,
   PRIMARY KEY (`id`),
   UNIQUE KEY `sync_parameter` (`bootstrap_method`,`parameter_name`)
-) ENGINE=InnoDB AUTO_INCREMENT=10 DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=15 DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8mb4 */;
@@ -2396,6 +2397,11 @@ INSERT INTO `autoprov_sync_parameters` VALUES (6,'redirect_grandstream','key',''
 INSERT INTO `autoprov_sync_parameters` VALUES (7,'redirect_polycom','profile','');
 INSERT INTO `autoprov_sync_parameters` VALUES (8,'redirect_snom','profile','');
 INSERT INTO `autoprov_sync_parameters` VALUES (9,'redirect_snom','product_family','');
+INSERT INTO `autoprov_sync_parameters` VALUES (10,'redirect_grandstream_gdms','client_id','');
+INSERT INTO `autoprov_sync_parameters` VALUES (11,'redirect_grandstream_gdms','client_secret','');
+INSERT INTO `autoprov_sync_parameters` VALUES (12,'redirect_grandstream_gdms','server','');
+INSERT INTO `autoprov_sync_parameters` VALUES (13,'redirect_grandstream_gdms','org_id','');
+INSERT INTO `autoprov_sync_parameters` VALUES (14,'redirect_grandstream_gdms','site_id','');
 COMMIT;
 SET AUTOCOMMIT=@OLD_AUTOCOMMIT;
 SET @OLD_AUTOCOMMIT=@@AUTOCOMMIT, @@AUTOCOMMIT=0;
