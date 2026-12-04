@@ -13732,7 +13732,7 @@
          "key_col" : "voip_contract_preferences"
       },
       "voip_contract_preferences_blob" : {
-         "CREATE_OPTIONS" : "`PAGE_COMPRESSED`=1",
+         "CREATE_OPTIONS" : "`PAGE_COMPRESSED`='1'",
          "ENGINE" : "InnoDB",
          "TABLE_COLLATION" : "utf8mb3_general_ci",
          "TABLE_NAME" : "voip_contract_preferences_blob",
@@ -13774,7 +13774,7 @@
          "key_col" : "voip_dom_preferences"
       },
       "voip_dom_preferences_blob" : {
-         "CREATE_OPTIONS" : "`PAGE_COMPRESSED`=1",
+         "CREATE_OPTIONS" : "`PAGE_COMPRESSED`='1'",
          "ENGINE" : "InnoDB",
          "TABLE_COLLATION" : "utf8mb3_general_ci",
          "TABLE_NAME" : "voip_dom_preferences_blob",
@@ -13921,7 +13921,7 @@
          "key_col" : "voip_peer_preferences"
       },
       "voip_peer_preferences_blob" : {
-         "CREATE_OPTIONS" : "`PAGE_COMPRESSED`=1",
+         "CREATE_OPTIONS" : "`PAGE_COMPRESSED`='1'",
          "ENGINE" : "InnoDB",
          "TABLE_COLLATION" : "utf8mb3_general_ci",
          "TABLE_NAME" : "voip_peer_preferences_blob",
@@ -14124,7 +14124,7 @@
          "key_col" : "voip_usr_preferences"
       },
       "voip_usr_preferences_blob" : {
-         "CREATE_OPTIONS" : "`PAGE_COMPRESSED`=1",
+         "CREATE_OPTIONS" : "`PAGE_COMPRESSED`='1'",
          "ENGINE" : "InnoDB",
          "TABLE_COLLATION" : "utf8mb3_general_ci",
          "TABLE_NAME" : "voip_usr_preferences_blob",

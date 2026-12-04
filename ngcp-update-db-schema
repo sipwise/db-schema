@@ -18,11 +18,13 @@ import signal
 import sys
 import tempfile
 import textwrap
+import threading
 import time
+from contextlib import contextmanager
 from io import BufferedRandom
 from pathlib import Path
 from subprocess import PIPE, Popen
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, Iterator, List, Optional
 
 import pymysql.cursors
 from prettytable import PrettyTable
@@ -143,6 +145,9 @@ class Config:
 
     # required config files location options
     db_schema_table: str = 'ngcp.db_schema'
+    db_lock_name: str = 'ngcp.db_schema'
+    db_wait_timeout: int = 31536000
+    watch_interval: int = 60
     node_name_file: str = '/etc/ngcp_nodename'
     roles_file: str = '/etc/default/ngcp-roles'
     db_file: str = '/etc/default/ngcp-db'
@@ -188,6 +193,7 @@ class Config:
     _not_replicated_was_applied: bool = False
     _temp_sql_file: BufferedRandom = None  # type: ignore
     _run_cmd_mysql_options: List[str] = []
+    _db_connect_kwargs: Dict[str, Any] = {}
     _scripts_dir_order: List[str] = ['init', 'base', 'diff']
     _post_set_release_for_revisions: List[int] = []
     _post_set_site_id_for_revisions: List[int] = []
@@ -239,6 +245,8 @@ class Config:
     def setup_db(self) -> None:
         """Prepares database related setup."""
         self.db_conn = connect_db()
+        if not self.get_release_info:
+            acquire_db_lock()
         self.db_schema = get_db_schema()
 
 
@@ -406,13 +414,18 @@ def connect_db() -> Connection[Any]:
             '-h', str(db_host), '-P', str(db_port),
             '-u', db_user, '-S', db_socket
             ]
+        config._db_connect_kwargs = {
+            'host': db_host,
+            'port': db_port,
+            'user': db_user,
+            'unix_socket': db_socket,
+        }
         try:
             db_conn = pymysql.connect(
-                host=db_host,
-                port=db_port,
-                user=db_user,
-                unix_socket=db_socket,
+                **config._db_connect_kwargs,
                 autocommit=False,
+                init_command='SET SESSION wait_timeout = %d' %
+                             config.db_wait_timeout,
             )
             debug(
                 'connected to database %s:%d via socket %s as %s' %
@@ -440,13 +453,18 @@ def connect_db() -> Connection[Any]:
             error(f'cannot access {db_defaults_conf_file}: {e}')
             shutdown(1)
 
+        config._db_connect_kwargs = {
+            'host': db_host,
+            'port': db_port,
+            'user': db_user,
+            'read_default_file': db_defaults_conf_file,
+        }
         try:
             db_conn = pymysql.connect(
-                host=db_host,
-                port=db_port,
-                user=db_user,
-                read_default_file=db_defaults_conf_file,
+                **config._db_connect_kwargs,
                 autocommit=False,
+                init_command='SET SESSION wait_timeout = %d' %
+                             config.db_wait_timeout,
             )
             log(
                 'connected to database %s:%d via config %s as %s' %
@@ -462,9 +480,177 @@ def connect_db() -> Connection[Any]:
         error('unknown database connection scenario')
         shutdown(1)
 
-    db_conn.query('SET SESSION wait_timeout = 600;')
-
     return db_conn
+
+
+def acquire_db_lock() -> None:
+    """Acquires the database lock that serialises schema updates.
+
+    Stops the script if the lock is held by another connection,
+    usually another ngcp-update-db-schema run.
+
+    Args:
+        None
+
+    Returns
+        None
+
+    """
+    lock_name = config.db_lock_name
+    with config.db_conn.cursor() as cursor:
+        cursor.execute('SELECT GET_LOCK(%s, 0)', lock_name)
+        row = cursor.fetchone()
+        if row and row[0] == 1:
+            config.db_conn.commit()
+            debug(f'acquired database lock {lock_name}')
+            return
+        cursor.execute("""
+            SELECT id, host
+              FROM information_schema.processlist
+             WHERE id = IS_USED_LOCK(%s)
+        """, lock_name)
+        holder = cursor.fetchone()
+    config.db_conn.commit()
+
+    if holder:
+        error(c_str(f"""
+            another ngcp-update-db-schema run holds the database
+            lock {lock_name} (connection {holder[0]} from {holder[1]}),
+            wait for it to finish
+        """))
+    else:
+        error(f'could not acquire database lock {lock_name}')
+    shutdown(1)
+
+
+def ensure_db_conn() -> None:
+    """Reconnects to the database if needed and keeps the lock.
+
+    The connection can be lost while long running scripts are applied,
+    the lock is acquired again on the new connection.
+
+    Args:
+        None
+
+    Returns
+        None
+
+    """
+    config.db_conn.ping(reconnect=True)
+    with config.db_conn.cursor() as cursor:
+        cursor.execute(
+            'SELECT IS_USED_LOCK(%s) = CONNECTION_ID()',
+            config.db_lock_name
+        )
+        row = cursor.fetchone()
+    config.db_conn.commit()
+    if not (row and row[0]):
+        debug(f'reacquiring database lock {config.db_lock_name}')
+        acquire_db_lock()
+
+
+def report_long_queries(conn: Connection[Any]) -> None:
+    """Logs statements that run longer than the watch interval.
+
+    For statements waiting for a metadata lock, also logs the
+    sessions that are likely to hold it.
+
+    Args:
+        conn (Connection[Any]): connection used for the checks
+
+    Returns
+        None
+
+    """
+    min_time = config.watch_interval
+    with conn.cursor() as cursor:
+        cursor.execute("""
+            SELECT id, time, state, stage, max_stage, progress,
+                   LEFT(info, 100)
+              FROM information_schema.processlist
+             WHERE command = 'Query'
+               AND user = SUBSTRING_INDEX(USER(), '@', 1)
+               AND id <> CONNECTION_ID()
+               AND time >= %s
+             ORDER BY time DESC
+        """, min_time)
+        queries = cursor.fetchall()
+        for q_id, q_time, state, stage, max_stage, progress, info in queries:
+            details = state or 'running'
+            if max_stage:
+                details += f', stage {stage}/{max_stage}, {progress:.1f}%'
+            log(f'still running {q_time // 60}m{q_time % 60:02d}s: ' +
+                f'{info} ({details})')
+            if state != 'Waiting for table metadata lock':
+                continue
+            cursor.execute("""
+                SELECT p.id, p.user, p.host, p.command, p.time,
+                       LEFT(p.info, 80)
+                  FROM information_schema.processlist p
+                  LEFT JOIN information_schema.innodb_trx t
+                    ON t.trx_mysql_thread_id = p.id
+                 WHERE p.id NOT IN (CONNECTION_ID(), %s)
+                   AND ((p.command = 'Query' AND p.time >= %s)
+                        OR t.trx_started <= NOW() - INTERVAL %s SECOND)
+            """, (q_id, q_time, q_time))
+            for b_id, user, host, command, b_time, b_info in cursor:
+                log(f'possible lock holder: connection {b_id} ' +
+                    f'{user}@{host} {command} {b_time}s ' +
+                    (b_info or ''), indent=1)
+
+
+def watch_long_queries(stop: threading.Event) -> None:
+    """Periodically reports long running statements until stopped.
+
+    Uses its own database connection, errors only disable the reports.
+
+    Args:
+        stop (threading.Event): set when the watched command is finished
+
+    Returns
+        None
+
+    """
+    try:
+        conn = pymysql.connect(
+            **config._db_connect_kwargs,
+            autocommit=True,
+            init_command='SET SESSION wait_timeout = %d' %
+                         (config.watch_interval * 10),
+        )
+    except pymysql.Error as e:
+        debug(f'long running statements are not reported: {e}')
+        return
+    try:
+        while not stop.wait(config.watch_interval):
+            report_long_queries(conn)
+    except pymysql.Error as e:
+        debug(f'long running statements are not reported: {e}')
+    finally:
+        conn.close()
+
+
+@contextmanager
+def long_query_watch() -> Iterator[None]:
+    """Reports long running statements while the context is active.
+
+    Args:
+        None
+
+    Yields
+        None
+
+    """
+    stop = threading.Event()
+    thread = threading.Thread(
+        target=watch_long_queries, args=(stop,), daemon=True
+    )
+    thread.start()
+    try:
+        yield
+    finally:
+        stop.set()
+        thread.join(timeout=5)
 
 
 def parse_args() -> None:
@@ -1104,13 +1290,15 @@ def apply_revisions(revisions: Revisions) -> None:
             debug(f'using accumulated sql {config._temp_sql_file.name}')
             log('applying schema changes')
             config._temp_sql_file.flush()
-            _, stderr = run_cmd(
-                '/usr/bin/mysql', *config._run_cmd_mysql_options,
-                '-e', f'source {config._temp_sql_file.name}'
-            )
+            with long_query_watch():
+                _, stderr = run_cmd(
+                    '/usr/bin/mysql', *config._run_cmd_mysql_options,
+                    '-e', f'source {config._temp_sql_file.name}'
+                )
             if stderr:
                 error(f'could not apply schema changes: {stderr.decode()}')
                 shutdown(1)
+            ensure_db_conn()
             config.db_conn.commit()
             config._script_was_applied = True
 
@@ -1197,10 +1385,11 @@ def apply_up_script(script_name: str, revision: int) -> int:
 
     if not config.batch_mode:
         log(f'applying revision {script_name}')
-        _, stderr = run_cmd(
-            '/usr/bin/mysql', *config._run_cmd_mysql_options,
-            '-e', f'source {script_filename}'
-        )
+        with long_query_watch():
+            _, stderr = run_cmd(
+                '/usr/bin/mysql', *config._run_cmd_mysql_options,
+                '-e', f'source {script_filename}'
+            )
         if stderr:
             error(f'could not apply revision: {stderr.decode()}')
             shutdown(1)
@@ -1210,7 +1399,7 @@ def apply_up_script(script_name: str, revision: int) -> int:
             config._temp_sql_file.write(file.read())
 
     try:
-        config.db_conn.ping(reconnect=True)
+        ensure_db_conn()
         if not config.batch_mode:
             with config.db_conn.cursor() as cursor:
                 if is_db_role and check_column_exists('site_id'):
@@ -1230,16 +1419,16 @@ def apply_up_script(script_name: str, revision: int) -> int:
             if is_db_role and check_column_exists('site_id'):
                 sql = c_str(f"""
                     INSERT INTO {config.db_schema_table}
-                    (revision, node)
+                    (revision, node, site_id)
                     VALUES
-                    ({revision}, '{node_name}')
+                    ({revision}, '{node_name}', {site_id})
                 """)
             else:
                 sql = c_str(f"""
                     INSERT INTO {config.db_schema_table}
-                    (revision, node, site_id)
+                    (revision, node)
                     VALUES
-                    ({revision}, '{node_name}', {site_id})
+                    ({revision}, '{node_name}')
                 """)
             config._temp_sql_file.write(
                 str(f'\n; {sql}; COMMIT;\n').encode()
@@ -1339,10 +1528,11 @@ def apply_down_script(script_name: str, revision: int) -> int:
 
     if not config.batch_mode:
         log(f'Removing revision {script_name}')
-        _, stderr = run_cmd(
-            '/usr/bin/mysql', *config._run_cmd_mysql_options,
-            '-e', f'source {script_filename}'
-        )
+        with long_query_watch():
+            _, stderr = run_cmd(
+                '/usr/bin/mysql', *config._run_cmd_mysql_options,
+                '-e', f'source {script_filename}'
+            )
         if stderr:
             error(
                 f'could not remove revision {script_name}: {stderr.decode()}'
@@ -1354,7 +1544,7 @@ def apply_down_script(script_name: str, revision: int) -> int:
             config._temp_sql_file.write(file.read())
 
     try:
-        config.db_conn.ping(reconnect=True)
+        ensure_db_conn()
         if not config.batch_mode:
             with config.db_conn.cursor() as cursor:
                 rows = 0
@@ -1431,6 +1621,7 @@ def post_set_release_for_applied_revisions() -> None:
         return
     if not config._post_set_release_for_revisions:
         return
+    ensure_db_conn()
     if not check_column_exists('release'):
         return
 
@@ -1485,6 +1676,7 @@ def post_set_site_id_for_applied_revisions() -> None:
         return
     if not config._post_set_site_id_for_revisions:
         return
+    ensure_db_conn()
     if not check_column_exists('site_id'):
         return
 
