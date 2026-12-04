@@ -1005,15 +1005,15 @@ CREATE TABLE `usr_preferences` (
 SET @saved_cs_client     = @@character_set_client;
 SET character_set_client = utf8mb4;
 /*!50001 CREATE VIEW `v_subscriber_devices` AS SELECT
- 1 AS `username`,
-  1 AS `sub_username`,
-  1 AS `domain`,
-  1 AS `uuid`,
-  1 AS `password`,
-  1 AS `ha1`,
-  1 AS `ha1b`,
-  1 AS `is_devid`,
-  1 AS `devid_alias` */;
+ NULL AS `username`,
+ NULL AS `sub_username`,
+ NULL AS `domain`,
+ NULL AS `uuid`,
+ NULL AS `password`,
+ NULL AS `ha1`,
+ NULL AS `ha1b`,
+ NULL AS `is_devid`,
+ NULL AS `devid_alias` */;
 SET character_set_client = @saved_cs_client;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8mb4 */;
@@ -1405,7 +1405,8 @@ BEGIN
         INSERT INTO accounting.cdr_presentity (call_id,event,received_time,body) VALUES (_call_id,NEW.event,NEW.received_time,NEW.body);
     END IF;
 
-END */;;
+END 
+*/;;
 DELIMITER ;
 /*!50003 SET sql_mode              = @saved_sql_mode */ ;
 /*!50003 SET character_set_client  = @saved_cs_client */ ;
@@ -1432,7 +1433,8 @@ BEGIN
         INSERT INTO accounting.cdr_presentity (call_id,event,received_time,body) VALUES (_call_id,NEW.event,NEW.received_time,NEW.body);
     END IF;
 
-END */;;
+END 
+*/;;
 DELIMITER ;
 /*!50003 SET sql_mode              = @saved_sql_mode */ ;
 /*!50003 SET character_set_client  = @saved_cs_client */ ;

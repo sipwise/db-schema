@@ -364,66 +364,66 @@ CREATE TABLE `upn_rewrite_sources` (
 SET @saved_cs_client     = @@character_set_client;
 SET character_set_client = utf8mb4;
 /*!50001 CREATE VIEW `v_sound_set_files` AS SELECT
- 1 AS `set_id`,
-  1 AS `reseller_id`,
-  1 AS `contract_id`,
-  1 AS `name`,
-  1 AS `description`,
-  1 AS `handle_id`,
-  1 AS `handle_name`,
-  1 AS `file_id`,
-  1 AS `filename`,
-  1 AS `loopplay`,
-  1 AS `parent_chain`,
-  1 AS `data_set_id`,
-  1 AS `data` */;
+ NULL AS `set_id`,
+ NULL AS `reseller_id`,
+ NULL AS `contract_id`,
+ NULL AS `name`,
+ NULL AS `description`,
+ NULL AS `handle_id`,
+ NULL AS `handle_name`,
+ NULL AS `file_id`,
+ NULL AS `filename`,
+ NULL AS `loopplay`,
+ NULL AS `parent_chain`,
+ NULL AS `data_set_id`,
+ NULL AS `data` */;
 SET character_set_client = @saved_cs_client;
 SET @saved_cs_client     = @@character_set_client;
 SET character_set_client = utf8mb4;
 /*!50001 CREATE VIEW `v_subscriber_cfs` AS SELECT
- 1 AS `id`,
-  1 AS `uuid`,
-  1 AS `cf_type`,
-  1 AS `subscriber_id`,
-  1 AS `source_name`,
-  1 AS `source_mode`,
-  1 AS `source_is_regex`,
-  1 AS `source`,
-  1 AS `destination_name`,
-  1 AS `destination`,
-  1 AS `priority`,
-  1 AS `timeout`,
-  1 AS `announcement_id`,
-  1 AS `bnumber_name`,
-  1 AS `bnumber_mode`,
-  1 AS `bnumber_is_regex`,
-  1 AS `bnumber`,
-  1 AS `time_name`,
-  1 AS `year`,
-  1 AS `month`,
-  1 AS `mday`,
-  1 AS `wday`,
-  1 AS `hour`,
-  1 AS `minute`,
-  1 AS `use_redirection` */;
+ NULL AS `id`,
+ NULL AS `uuid`,
+ NULL AS `cf_type`,
+ NULL AS `subscriber_id`,
+ NULL AS `source_name`,
+ NULL AS `source_mode`,
+ NULL AS `source_is_regex`,
+ NULL AS `source`,
+ NULL AS `destination_name`,
+ NULL AS `destination`,
+ NULL AS `priority`,
+ NULL AS `timeout`,
+ NULL AS `announcement_id`,
+ NULL AS `bnumber_name`,
+ NULL AS `bnumber_mode`,
+ NULL AS `bnumber_is_regex`,
+ NULL AS `bnumber`,
+ NULL AS `time_name`,
+ NULL AS `year`,
+ NULL AS `month`,
+ NULL AS `mday`,
+ NULL AS `wday`,
+ NULL AS `hour`,
+ NULL AS `minute`,
+ NULL AS `use_redirection` */;
 SET character_set_client = @saved_cs_client;
 SET @saved_cs_client     = @@character_set_client;
 SET character_set_client = utf8mb4;
 /*!50001 CREATE VIEW `v_time_periods_ical` AS SELECT
- 1 AS `id`,
-  1 AS `time_set_id`,
-  1 AS `start`,
-  1 AS `end`,
-  1 AS `comment`,
-  1 AS `rrule_ical`,
-  1 AS `event_ical` */;
+ NULL AS `id`,
+ NULL AS `time_set_id`,
+ NULL AS `start`,
+ NULL AS `end`,
+ NULL AS `comment`,
+ NULL AS `rrule_ical`,
+ NULL AS `event_ical` */;
 SET character_set_client = @saved_cs_client;
 SET @saved_cs_client     = @@character_set_client;
 SET character_set_client = utf8mb4;
 /*!50001 CREATE VIEW `v_time_sets_ical` AS SELECT
- 1 AS `id`,
-  1 AS `name`,
-  1 AS `ical` */;
+ NULL AS `id`,
+ NULL AS `name`,
+ NULL AS `ical` */;
 SET character_set_client = @saved_cs_client;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8mb4 */;
@@ -680,7 +680,7 @@ CREATE TABLE `voip_contract_preferences_blob` (
   PRIMARY KEY (`id`),
   UNIQUE KEY `preference_id` (`preference_id`),
   CONSTRAINT `fk_contract_blob_pref_id` FOREIGN KEY (`preference_id`) REFERENCES `voip_contract_preferences` (`id`) ON DELETE CASCADE ON UPDATE CASCADE
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci `PAGE_COMPRESSED`=1;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci `PAGE_COMPRESSED`='1';
 /*!40101 SET character_set_client = @saved_cs_client */;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8mb4 */;
@@ -774,7 +774,7 @@ CREATE TABLE `voip_dom_preferences_blob` (
   PRIMARY KEY (`id`),
   UNIQUE KEY `preference_id` (`preference_id`),
   CONSTRAINT `fk_dom_blob_pref_id` FOREIGN KEY (`preference_id`) REFERENCES `voip_dom_preferences` (`id`) ON DELETE CASCADE ON UPDATE CASCADE
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci `PAGE_COMPRESSED`=1;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci `PAGE_COMPRESSED`='1';
 /*!40101 SET character_set_client = @saved_cs_client */;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8mb4 */;
@@ -1122,7 +1122,7 @@ CREATE TABLE `voip_peer_preferences_blob` (
   PRIMARY KEY (`id`),
   UNIQUE KEY `preference_id` (`preference_id`),
   CONSTRAINT `fk_peer_blob_pref_id` FOREIGN KEY (`preference_id`) REFERENCES `voip_peer_preferences` (`id`) ON DELETE CASCADE ON UPDATE CASCADE
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci `PAGE_COMPRESSED`=1;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci `PAGE_COMPRESSED`='1';
 /*!40101 SET character_set_client = @saved_cs_client */;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8mb4 */;
@@ -1601,7 +1601,7 @@ CREATE TABLE `voip_usr_preferences_blob` (
   PRIMARY KEY (`id`),
   UNIQUE KEY `preference_id` (`preference_id`),
   CONSTRAINT `fk_usr_blob_pref_id` FOREIGN KEY (`preference_id`) REFERENCES `voip_usr_preferences` (`id`) ON DELETE CASCADE ON UPDATE CASCADE
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci `PAGE_COMPRESSED`=1;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci `PAGE_COMPRESSED`='1';
 /*!40101 SET character_set_client = @saved_cs_client */;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
 /*!40101 SET character_set_client = utf8mb4 */;
@@ -1682,7 +1682,8 @@ BEGIN
 
   RETURN _result;
 
-END ;;
+END
+;;
 DELIMITER ;
 /*!50003 SET sql_mode              = @saved_sql_mode */ ;
 /*!50003 SET character_set_client  = @saved_cs_client */ ;
@@ -1728,7 +1729,8 @@ BEGIN
 
   RETURN _result;
 
-END ;;
+END
+;;
 DELIMITER ;
 /*!50003 SET sql_mode              = @saved_sql_mode */ ;
 /*!50003 SET character_set_client  = @saved_cs_client */ ;
@@ -1767,7 +1769,8 @@ BEGIN
 
   RETURN _result;
 
-END ;;
+END
+;;
 DELIMITER ;
 /*!50003 SET sql_mode              = @saved_sql_mode */ ;
 /*!50003 SET character_set_client  = @saved_cs_client */ ;
@@ -1811,7 +1814,8 @@ BEGIN
 
   RETURN _broadcast_bytes;
 
-END ;;
+END
+;;
 DELIMITER ;
 /*!50003 SET sql_mode              = @saved_sql_mode */ ;
 /*!50003 SET character_set_client  = @saved_cs_client */ ;
@@ -1852,7 +1856,8 @@ BEGIN
 
   RETURN _network_bytes;
 
-END ;;
+END
+;;
 DELIMITER ;
 /*!50003 SET sql_mode              = @saved_sql_mode */ ;
 /*!50003 SET character_set_client  = @saved_cs_client */ ;
@@ -1964,7 +1969,8 @@ BEGIN
   
   RETURN 1;
 
-END ;;
+END
+;;
 DELIMITER ;
 /*!50003 SET sql_mode              = @saved_sql_mode */ ;
 /*!50003 SET character_set_client  = @saved_cs_client */ ;
@@ -1988,7 +1994,8 @@ BEGIN
 
   RETURN IF(LOCATE("/",_ipnet) = 0,0,1);
 
-END ;;
+END
+;;
 DELIMITER ;
 /*!50003 SET sql_mode              = @saved_sql_mode */ ;
 /*!50003 SET character_set_client  = @saved_cs_client */ ;
@@ -2012,7 +2019,8 @@ BEGIN
 
   RETURN IF(LOCATE(".",_ipnet) = 0,1,0);
 
-END ;;
+END
+;;
 DELIMITER ;
 /*!50003 SET sql_mode              = @saved_sql_mode */ ;
 /*!50003 SET character_set_client  = @saved_cs_client */ ;
@@ -2285,7 +2293,8 @@ BEGIN
         END IF;
     END IF;
 
-END ;;
+END
+;;
 DELIMITER ;
 /*!50003 SET sql_mode              = @saved_sql_mode */ ;
 /*!50003 SET character_set_client  = @saved_cs_client */ ;
@@ -4906,7 +4915,8 @@ FOR EACH ROW SET
   NEW._ipv4_net_from = if(ip_is_ipv6(NEW.ipnet),null,ip_get_network_address(NEW.ipnet)),
   NEW._ipv4_net_to = if(ip_is_ipv6(NEW.ipnet),null,ip_get_broadcast_address(NEW.ipnet)),
   NEW._ipv6_net_from = if(ip_is_ipv6(NEW.ipnet),ip_get_network_address(NEW.ipnet),null),
-  NEW._ipv6_net_to = if(ip_is_ipv6(NEW.ipnet),ip_get_broadcast_address(NEW.ipnet),null) */;;
+  NEW._ipv6_net_to = if(ip_is_ipv6(NEW.ipnet),ip_get_broadcast_address(NEW.ipnet),null) 
+*/;;
 DELIMITER ;
 /*!50003 SET sql_mode              = @saved_sql_mode */ ;
 /*!50003 SET character_set_client  = @saved_cs_client */ ;
@@ -4929,7 +4939,8 @@ DELIMITER ;;
                                 IF(LOCATE('/', NEW.ipnet), SUBSTRING_INDEX(NEW.ipnet, '/', 1), NEW.ipnet),
                                 IF(LOCATE('/', NEW.ipnet), SUBSTRING_INDEX(NEW.ipnet, '/', -1), 32));
 
-  END */;;
+  END 
+*/;;
 DELIMITER ;
 /*!50003 SET sql_mode              = @saved_sql_mode */ ;
 /*!50003 SET character_set_client  = @saved_cs_client */ ;
@@ -4949,7 +4960,8 @@ FOR EACH ROW SET
   NEW._ipv4_net_from = if(ip_is_ipv6(NEW.ipnet),null,ip_get_network_address(NEW.ipnet)),
   NEW._ipv4_net_to = if(ip_is_ipv6(NEW.ipnet),null,ip_get_broadcast_address(NEW.ipnet)),
   NEW._ipv6_net_from = if(ip_is_ipv6(NEW.ipnet),ip_get_network_address(NEW.ipnet),null),
-  NEW._ipv6_net_to = if(ip_is_ipv6(NEW.ipnet),ip_get_broadcast_address(NEW.ipnet),null) */;;
+  NEW._ipv6_net_to = if(ip_is_ipv6(NEW.ipnet),ip_get_broadcast_address(NEW.ipnet),null) 
+*/;;
 DELIMITER ;
 /*!50003 SET sql_mode              = @saved_sql_mode */ ;
 /*!50003 SET character_set_client  = @saved_cs_client */ ;
@@ -4972,7 +4984,8 @@ DELIMITER ;;
                               mask = IF(LOCATE('/', NEW.ipnet), SUBSTRING_INDEX(NEW.ipnet, '/', -1), 32)
                         WHERE id <=> OLD.id;
 
-  END */;;
+  END 
+*/;;
 DELIMITER ;
 /*!50003 SET sql_mode              = @saved_sql_mode */ ;
 /*!50003 SET character_set_client  = @saved_cs_client */ ;
@@ -4992,7 +5005,8 @@ DELIMITER ;;
 
   DELETE FROM kamailio.address WHERE id <=> OLD.id;
 
-  END */;;
+  END 
+*/;;
 DELIMITER ;
 /*!50003 SET sql_mode              = @saved_sql_mode */ ;
 /*!50003 SET character_set_client  = @saved_cs_client */ ;
@@ -5016,7 +5030,8 @@ DELIMITER ;;
          FROM provisioning.voip_preferences
         WHERE id <=> NEW.attribute_id;
 
-  END */;;
+  END 
+*/;;
 DELIMITER ;
 /*!50003 SET sql_mode              = @saved_sql_mode */ ;
 /*!50003 SET character_set_client  = @saved_cs_client */ ;
@@ -5041,7 +5056,8 @@ DELIMITER ;;
    WHERE pp.id <=> OLD.id
      AND vp.id <=> NEW.attribute_id;
 
-  END */;;
+  END 
+*/;;
 DELIMITER ;
 /*!50003 SET sql_mode              = @saved_sql_mode */ ;
 /*!50003 SET character_set_client  = @saved_cs_client */ ;
@@ -5062,7 +5078,8 @@ DELIMITER ;;
   DELETE FROM kamailio.contract_preferences
         WHERE id <=> OLD.id;
 
-  END */;;
+  END 
+*/;;
 DELIMITER ;
 /*!50003 SET sql_mode              = @saved_sql_mode */ ;
 /*!50003 SET character_set_client  = @saved_cs_client */ ;
@@ -5084,7 +5101,8 @@ DELIMITER ;;
        SET value = NEW.id
      WHERE id = NEW.preference_id;
 
-  END */;;
+  END 
+*/;;
 DELIMITER ;
 /*!50003 SET sql_mode              = @saved_sql_mode */ ;
 /*!50003 SET character_set_client  = @saved_cs_client */ ;
@@ -5106,7 +5124,8 @@ DELIMITER ;;
        SET value = ''
      WHERE preference_id = OLD.preference_id;
 
-  END */;;
+  END 
+*/;;
 DELIMITER ;
 /*!50003 SET sql_mode              = @saved_sql_mode */ ;
 /*!50003 SET character_set_client  = @saved_cs_client */ ;
@@ -5135,7 +5154,8 @@ DELIMITER ;;
                           VALUES(NEW.contract_id, target_domain,
                                  NEW.slot, sd_domain,
                                  NEW.destination, '', '', '');
-  END */;;
+  END 
+*/;;
 DELIMITER ;
 /*!50003 SET sql_mode              = @saved_sql_mode */ ;
 /*!50003 SET character_set_client  = @saved_cs_client */ ;
@@ -5165,7 +5185,8 @@ DELIMITER ;;
                            WHERE username <=> OLD.contract_id
                            AND domain <=> target_domain
                            AND sd_username <=> OLD.slot;
-  END */;;
+  END 
+*/;;
 DELIMITER ;
 /*!50003 SET sql_mode              = @saved_sql_mode */ ;
 /*!50003 SET character_set_client  = @saved_cs_client */ ;
@@ -5188,7 +5209,8 @@ DELIMITER ;;
   DELETE FROM kamailio.speed_dial WHERE username <=> OLD.contract_id
                                   AND domain <=> target_domain
                                   AND sd_username <=> OLD.slot;
-  END */;;
+  END 
+*/;;
 DELIMITER ;
 /*!50003 SET sql_mode              = @saved_sql_mode */ ;
 /*!50003 SET character_set_client  = @saved_cs_client */ ;
@@ -5218,7 +5240,8 @@ DELIMITER ;;
   INSERT INTO kamailio.dbaliases (alias_username, alias_domain,
     username, domain, is_primary, is_devid, devid_alias)
     VALUES(NEW.username, dbalias_domain, target_username, target_domain, NEW.is_primary, NEW.is_devid, NEW.devid_alias);
-  END */;;
+  END 
+*/;;
 DELIMITER ;
 /*!50003 SET sql_mode              = @saved_sql_mode */ ;
 /*!50003 SET character_set_client  = @saved_cs_client */ ;
@@ -5255,7 +5278,8 @@ DELIMITER ;;
 	AND is_primary <=> OLD.is_primary
 	AND is_devid <=> OLD.is_devid
 	AND devid_alias <=> OLD.devid_alias;
-  END */;;
+  END 
+*/;;
 DELIMITER ;
 /*!50003 SET sql_mode              = @saved_sql_mode */ ;
 /*!50003 SET character_set_client  = @saved_cs_client */ ;
@@ -5278,7 +5302,8 @@ DELIMITER ;;
 
   DELETE FROM kamailio.dbaliases WHERE alias_username <=> OLD.username
                                   AND alias_domain <=> dbalias_domain;
-  END */;;
+  END 
+*/;;
 DELIMITER ;
 /*!50003 SET sql_mode              = @saved_sql_mode */ ;
 /*!50003 SET character_set_client  = @saved_cs_client */ ;
@@ -5308,7 +5333,8 @@ DELIMITER ;;
 
   INSERT INTO kamailio.dom_preferences (domain, attribute, type, value)
                                  VALUES(domain_name, attribute_name, attribute_type, NEW.value);
-  END */;;
+  END 
+*/;;
 DELIMITER ;
 /*!50003 SET sql_mode              = @saved_sql_mode */ ;
 /*!50003 SET character_set_client  = @saved_cs_client */ ;
@@ -5349,7 +5375,8 @@ DELIMITER ;;
                                 WHERE domain <=> old_domain_name
                                   AND attribute <=> old_attribute_name
                                   AND value <=> OLD.value;
-  END */;;
+  END 
+*/;;
 DELIMITER ;
 /*!50003 SET sql_mode              = @saved_sql_mode */ ;
 /*!50003 SET character_set_client  = @saved_cs_client */ ;
@@ -5379,7 +5406,8 @@ DELIMITER ;;
   DELETE FROM kamailio.dom_preferences WHERE domain <=> domain_name
                                          AND attribute <=> attribute_name
                                          AND value <=> OLD.value;
-  END */;;
+  END 
+*/;;
 DELIMITER ;
 /*!50003 SET sql_mode              = @saved_sql_mode */ ;
 /*!50003 SET character_set_client  = @saved_cs_client */ ;
@@ -5401,7 +5429,8 @@ DELIMITER ;;
        SET value = NEW.id
      WHERE id = NEW.preference_id;
 
-  END */;;
+  END 
+*/;;
 DELIMITER ;
 /*!50003 SET sql_mode              = @saved_sql_mode */ ;
 /*!50003 SET character_set_client  = @saved_cs_client */ ;
@@ -5423,7 +5452,8 @@ DELIMITER ;;
        SET value = ''
      WHERE id = OLD.preference_id;
 
-  END */;;
+  END 
+*/;;
 DELIMITER ;
 /*!50003 SET sql_mode              = @saved_sql_mode */ ;
 /*!50003 SET character_set_client  = @saved_cs_client */ ;
@@ -5448,7 +5478,8 @@ FOR EACH ROW BEGIN
     SELECT NEW.id, p.id, pe.value
     FROM voip_preferences p, voip_preferences_enum pe
     WHERE p.id <=> preference_id AND p.dom_pref=1 AND pe.dom_pref=1 AND pe.default_val=1 AND pe.value IS NOT NULL;
-END */;;
+END 
+*/;;
 DELIMITER ;
 /*!50003 SET sql_mode              = @saved_sql_mode */ ;
 /*!50003 SET character_set_client  = @saved_cs_client */ ;
@@ -5474,7 +5505,8 @@ DELIMITER ;;
   
   DELETE FROM provisioning.voip_subscribers WHERE domain_id <=> OLD.id;
 
-  END */;;
+  END 
+*/;;
 DELIMITER ;
 /*!50003 SET sql_mode              = @saved_sql_mode */ ;
 /*!50003 SET character_set_client  = @saved_cs_client */ ;
@@ -5498,7 +5530,8 @@ DELIMITER ;;
      AND gw.lcr_id = 1
      AND gw.group_id <=> NEW.id;
 
-  END */;;
+  END 
+*/;;
 DELIMITER ;
 /*!50003 SET sql_mode              = @saved_sql_mode */ ;
 /*!50003 SET character_set_client  = @saved_cs_client */ ;
@@ -5519,7 +5552,8 @@ DELIMITER ;;
   DELETE FROM kamailio.lcr_rule WHERE group_id <=> OLD.id;
   DELETE FROM kamailio.lcr_gw WHERE group_id <=> OLD.id;
 
-  END */;;
+  END 
+*/;;
 DELIMITER ;
 /*!50003 SET sql_mode              = @saved_sql_mode */ ;
 /*!50003 SET character_set_client  = @saved_cs_client */ ;
@@ -5574,7 +5608,8 @@ DELIMITER ;;
   END IF;
 
 
-  END */;;
+  END 
+*/;;
 DELIMITER ;
 /*!50003 SET sql_mode              = @saved_sql_mode */ ;
 /*!50003 SET character_set_client  = @saved_cs_client */ ;
@@ -5668,7 +5703,8 @@ DELIMITER ;;
   END IF;
 
 
-  END */;;
+  END 
+*/;;
 DELIMITER ;
 /*!50003 SET sql_mode              = @saved_sql_mode */ ;
 /*!50003 SET character_set_client  = @saved_cs_client */ ;
@@ -5695,7 +5731,8 @@ DELIMITER ;;
   IF OLD.enabled = 1 AND OLD.probe = 1 THEN
     DELETE FROM kamailio.dispatcher WHERE attrs LIKE CONCAT('%peerid=', OLD.id, ';%');
   END IF;
-END */;;
+END 
+*/;;
 DELIMITER ;
 /*!50003 SET sql_mode              = @saved_sql_mode */ ;
 /*!50003 SET character_set_client  = @saved_cs_client */ ;
@@ -5719,7 +5756,8 @@ DELIMITER ;;
          FROM provisioning.voip_preferences
         WHERE id <=> NEW.attribute_id;
 
-  END */;;
+  END 
+*/;;
 DELIMITER ;
 /*!50003 SET sql_mode              = @saved_sql_mode */ ;
 /*!50003 SET character_set_client  = @saved_cs_client */ ;
@@ -5743,7 +5781,8 @@ DELIMITER ;;
    WHERE pp.id <=> OLD.id
      AND vp.id <=> NEW.attribute_id;
 
-  END */;;
+  END 
+*/;;
 DELIMITER ;
 /*!50003 SET sql_mode              = @saved_sql_mode */ ;
 /*!50003 SET character_set_client  = @saved_cs_client */ ;
@@ -5764,7 +5803,8 @@ DELIMITER ;;
   DELETE FROM kamailio.peer_preferences
         WHERE id <=> OLD.id;
 
-  END */;;
+  END 
+*/;;
 DELIMITER ;
 /*!50003 SET sql_mode              = @saved_sql_mode */ ;
 /*!50003 SET character_set_client  = @saved_cs_client */ ;
@@ -5786,7 +5826,8 @@ DELIMITER ;;
        SET value = NEW.id
      WHERE id = NEW.preference_id;
 
-  END */;;
+  END 
+*/;;
 DELIMITER ;
 /*!50003 SET sql_mode              = @saved_sql_mode */ ;
 /*!50003 SET character_set_client  = @saved_cs_client */ ;
@@ -5808,7 +5849,8 @@ DELIMITER ;;
        SET value = ''
      WHERE id = OLD.preference_id;
 
-  END */;;
+  END 
+*/;;
 DELIMITER ;
 /*!50003 SET sql_mode              = @saved_sql_mode */ ;
 /*!50003 SET character_set_client  = @saved_cs_client */ ;
@@ -5840,7 +5882,8 @@ DELIMITER ;;
             WHERE vph.group_id <=> NEW.group_id;
   END IF;
 
-  END */;;
+  END 
+*/;;
 DELIMITER ;
 /*!50003 SET sql_mode              = @saved_sql_mode */ ;
 /*!50003 SET character_set_client  = @saved_cs_client */ ;
@@ -5903,7 +5946,8 @@ DELIMITER ;;
             LIMIT 1;
   END IF;
 
-  END */;;
+  END 
+*/;;
 DELIMITER ;
 /*!50003 SET sql_mode              = @saved_sql_mode */ ;
 /*!50003 SET character_set_client  = @saved_cs_client */ ;
@@ -5929,7 +5973,8 @@ DELIMITER ;;
 
   
 
-  END */;;
+  END 
+*/;;
 DELIMITER ;
 /*!50003 SET sql_mode              = @saved_sql_mode */ ;
 /*!50003 SET character_set_client  = @saved_cs_client */ ;
@@ -5951,7 +5996,8 @@ FOR EACH ROW BEGIN
     ) THEN
         SIGNAL sqlstate '45001' set message_text = "voip_preferences attributes are allowed either '__' prefixed + dynamic=1 or without the '__' prefix and dynamic=0";
     END IF;
-END */;;
+END 
+*/;;
 DELIMITER ;
 /*!50003 SET sql_mode              = @saved_sql_mode */ ;
 /*!50003 SET character_set_client  = @saved_cs_client */ ;
@@ -5973,7 +6019,8 @@ FOR EACH ROW BEGIN
     ) THEN
         SIGNAL sqlstate '45001' set message_text = "voip_preferences attributes are allowed either '__' prefixed + dynamic=1 or without the '__' prefix and dynamic=0";
     END IF;
-END */;;
+END 
+*/;;
 DELIMITER ;
 /*!50003 SET sql_mode              = @saved_sql_mode */ ;
 /*!50003 SET character_set_client  = @saved_cs_client */ ;
@@ -6009,7 +6056,8 @@ DELIMITER ;;
      WHERE attribute <=> OLD.attribute;
   END IF; 
 
-  END */;;
+  END 
+*/;;
 DELIMITER ;
 /*!50003 SET sql_mode              = @saved_sql_mode */ ;
 /*!50003 SET character_set_client  = @saved_cs_client */ ;
@@ -6037,7 +6085,8 @@ DELIMITER ;;
   DELETE FROM voip_devprof_preferences WHERE attribute_id <=> OLD.id;
   DELETE FROM voip_reseller_preferences WHERE attribute_id <=> OLD.id;
 
-  END */;;
+  END 
+*/;;
 DELIMITER ;
 /*!50003 SET sql_mode              = @saved_sql_mode */ ;
 /*!50003 SET character_set_client  = @saved_cs_client */ ;
@@ -6089,7 +6138,8 @@ FOR EACH ROW BEGIN
             LEFT JOIN voip_prof_preferences v ON v.attribute_id = NEW.preference_id AND v.profile_id = e.id
             WHERE v.id IS NULL;
     END IF;
-END */;;
+END 
+*/;;
 DELIMITER ;
 /*!50003 SET sql_mode              = @saved_sql_mode */ ;
 /*!50003 SET character_set_client  = @saved_cs_client */ ;
@@ -6114,7 +6164,8 @@ FOR EACH ROW BEGIN
     WHERE attribute_id <=> NEW.preference_id AND value <=> OLD.value;
     UPDATE voip_prof_preferences SET value=NEW.value
     WHERE attribute_id <=> NEW.preference_id AND value <=> OLD.value;
-END */;;
+END 
+*/;;
 DELIMITER ;
 /*!50003 SET sql_mode              = @saved_sql_mode */ ;
 /*!50003 SET character_set_client  = @saved_cs_client */ ;
@@ -6140,7 +6191,8 @@ DELIMITER ;;
 
   INSERT INTO kamailio.prof_preferences (uuid, attribute, type, value)
                                  VALUES(NEW.profile_id, attribute_name, attribute_type, NEW.value);
-  END */;;
+  END 
+*/;;
 DELIMITER ;
 /*!50003 SET sql_mode              = @saved_sql_mode */ ;
 /*!50003 SET character_set_client  = @saved_cs_client */ ;
@@ -6173,7 +6225,8 @@ DELIMITER ;;
                                 WHERE uuid <=> OLD.profile_id
                                   AND attribute <=> old_attribute_name
                                   AND value <=> OLD.value;
-  END */;;
+  END 
+*/;;
 DELIMITER ;
 /*!50003 SET sql_mode              = @saved_sql_mode */ ;
 /*!50003 SET character_set_client  = @saved_cs_client */ ;
@@ -6199,7 +6252,8 @@ DELIMITER ;;
   DELETE FROM kamailio.prof_preferences WHERE uuid <=> OLD.profile_id
                                          AND attribute <=> attribute_name
                                          AND value <=> OLD.value;
-  END */;;
+  END 
+*/;;
 DELIMITER ;
 /*!50003 SET sql_mode              = @saved_sql_mode */ ;
 /*!50003 SET character_set_client  = @saved_cs_client */ ;
@@ -6223,7 +6277,8 @@ DELIMITER ;;
          FROM provisioning.voip_preferences
         WHERE id <=> NEW.attribute_id;
 
-  END */;;
+  END 
+*/;;
 DELIMITER ;
 /*!50003 SET sql_mode              = @saved_sql_mode */ ;
 /*!50003 SET character_set_client  = @saved_cs_client */ ;
@@ -6247,7 +6302,8 @@ DELIMITER ;;
    WHERE pp.id <=> OLD.id
      AND vp.id <=> NEW.attribute_id;
 
-  END */;;
+  END 
+*/;;
 DELIMITER ;
 /*!50003 SET sql_mode              = @saved_sql_mode */ ;
 /*!50003 SET character_set_client  = @saved_cs_client */ ;
@@ -6268,7 +6324,8 @@ DELIMITER ;;
   DELETE FROM kamailio.reseller_preferences
         WHERE id <=> OLD.id;
 
-  END */;;
+  END 
+*/;;
 DELIMITER ;
 /*!50003 SET sql_mode              = @saved_sql_mode */ ;
 /*!50003 SET character_set_client  = @saved_cs_client */ ;
@@ -6312,7 +6369,8 @@ DELIMITER ;;
   END IF;
 
   DELETE a FROM voip_rwrs_sequence a, voip_rwrs_sequence b WHERE a.id < b.id;
-END */;;
+END 
+*/;;
 DELIMITER ;
 /*!50003 SET sql_mode              = @saved_sql_mode */ ;
 /*!50003 SET character_set_client  = @saved_cs_client */ ;
@@ -6473,7 +6531,8 @@ DELIMITER ;;
        AND a.attribute_id <=> b.id
        AND a.value <=> OLD.callee_lnp_dpid;
   END IF;
-END */;;
+END 
+*/;;
 DELIMITER ;
 /*!50003 SET sql_mode              = @saved_sql_mode */ ;
 /*!50003 SET character_set_client  = @saved_cs_client */ ;
@@ -6598,7 +6657,8 @@ DELIMITER ;;
   DELETE FROM kamailio.dialplan WHERE dpid <=> OLD.caller_lnp_dpid;
   DELETE FROM kamailio.dialplan WHERE dpid <=> OLD.callee_lnp_dpid;
 
-END */;;
+END 
+*/;;
 DELIMITER ;
 /*!50003 SET sql_mode              = @saved_sql_mode */ ;
 /*!50003 SET character_set_client  = @saved_cs_client */ ;
@@ -6635,7 +6695,8 @@ DELIMITER ;;
         VALUES(new_set_id,NEW.priority,1,NEW.match_pattern,0,NEW.match_pattern,NEW.replace_pattern,'');
   END IF;
 
-END */;;
+END 
+*/;;
 DELIMITER ;
 /*!50003 SET sql_mode              = @saved_sql_mode */ ;
 /*!50003 SET character_set_client  = @saved_cs_client */ ;
@@ -6727,7 +6788,8 @@ DELIMITER ;;
        AND repl_exp  <=> OLD.replace_pattern;
   END IF;
 
-END */;;
+END 
+*/;;
 DELIMITER ;
 /*!50003 SET sql_mode              = @saved_sql_mode */ ;
 /*!50003 SET character_set_client  = @saved_cs_client */ ;
@@ -6765,7 +6827,8 @@ DELIMITER ;;
      AND subst_exp <=> OLD.match_pattern
      AND repl_exp  <=> OLD.replace_pattern;
 
-END */;;
+END 
+*/;;
 DELIMITER ;
 /*!50003 SET sql_mode              = @saved_sql_mode */ ;
 /*!50003 SET character_set_client  = @saved_cs_client */ ;
@@ -6785,7 +6848,8 @@ FOR each ROW BEGIN
 
     CALL update_sound_set_handle_parents(NEW.set_id, NEW.handle_id);
 
-END */;;
+END 
+*/;;
 DELIMITER ;
 /*!50003 SET sql_mode              = @saved_sql_mode */ ;
 /*!50003 SET character_set_client  = @saved_cs_client */ ;
@@ -6805,7 +6869,8 @@ FOR each ROW BEGIN
 
     CALL update_sound_set_handle_parents(NEW.set_id, NEW.handle_id);
 
-END */;;
+END 
+*/;;
 DELIMITER ;
 /*!50003 SET sql_mode              = @saved_sql_mode */ ;
 /*!50003 SET character_set_client  = @saved_cs_client */ ;
@@ -6842,7 +6907,8 @@ FOR each ROW BEGIN
     END LOOP;
     CLOSE x;
 
-END */;;
+END 
+*/;;
 DELIMITER ;
 /*!50003 SET sql_mode              = @saved_sql_mode */ ;
 /*!50003 SET character_set_client  = @saved_cs_client */ ;
@@ -6862,7 +6928,8 @@ FOR each ROW BEGIN
 
     CALL update_sound_set_handle_parents(NEW.id, NULL);
 
-END */;;
+END 
+*/;;
 DELIMITER ;
 /*!50003 SET sql_mode              = @saved_sql_mode */ ;
 /*!50003 SET character_set_client  = @saved_cs_client */ ;
@@ -6884,7 +6951,8 @@ FOR each ROW BEGIN
         CALL update_sound_set_handle_parents(NEW.id, NULL);
     END IF;
 
-END */;;
+END 
+*/;;
 DELIMITER ;
 /*!50003 SET sql_mode              = @saved_sql_mode */ ;
 /*!50003 SET character_set_client  = @saved_cs_client */ ;
@@ -6922,7 +6990,8 @@ FOR each ROW BEGIN
 
     CALL update_sound_set_handle_parents(OLD.id, NULL);
 
-END */;;
+END 
+*/;;
 DELIMITER ;
 /*!50003 SET sql_mode              = @saved_sql_mode */ ;
 /*!50003 SET character_set_client  = @saved_cs_client */ ;
@@ -6952,7 +7021,8 @@ DELIMITER ;;
                           VALUES(target_username, target_domain,
                                  NEW.slot, target_domain,
                                  NEW.destination, '', '', '');
-  END */;;
+  END 
+*/;;
 DELIMITER ;
 /*!50003 SET sql_mode              = @saved_sql_mode */ ;
 /*!50003 SET character_set_client  = @saved_cs_client */ ;
@@ -6989,7 +7059,8 @@ DELIMITER ;;
                            WHERE username <=> old_username
                            AND domain <=> old_domain
                            AND sd_username <=> OLD.slot;
-  END */;;
+  END 
+*/;;
 DELIMITER ;
 /*!50003 SET sql_mode              = @saved_sql_mode */ ;
 /*!50003 SET character_set_client  = @saved_cs_client */ ;
@@ -7017,7 +7088,8 @@ DELIMITER ;;
   DELETE FROM kamailio.speed_dial WHERE username <=> old_username
                                   AND domain <=> old_domain
                                   AND sd_username <=> OLD.slot;
-  END */;;
+  END 
+*/;;
 DELIMITER ;
 /*!50003 SET sql_mode              = @saved_sql_mode */ ;
 /*!50003 SET character_set_client  = @saved_cs_client */ ;
@@ -7039,7 +7111,8 @@ FOR EACH ROW BEGIN
     SELECT NEW.id, p.id, pe.value
     FROM voip_preferences p, voip_preferences_enum pe
     WHERE p.id <=> preference_id AND p.prof_pref=1 AND pe.prof_pref=1 AND pe.default_val=1 AND pe.value IS NOT NULL;
-END */;;
+END 
+*/;;
 DELIMITER ;
 /*!50003 SET sql_mode              = @saved_sql_mode */ ;
 /*!50003 SET character_set_client  = @saved_cs_client */ ;
@@ -7071,7 +7144,8 @@ FOR EACH ROW BEGIN
     SELECT NEW.id, p.id, pe.value
     FROM voip_preferences p, voip_preferences_enum pe
     WHERE p.id <=> preference_id AND p.usr_pref=1 AND pe.usr_pref=1 AND pe.default_val=1 AND pe.value IS NOT NULL;
-END */;;
+END 
+*/;;
 DELIMITER ;
 /*!50003 SET sql_mode              = @saved_sql_mode */ ;
 /*!50003 SET character_set_client  = @saved_cs_client */ ;
@@ -7100,7 +7174,8 @@ DELIMITER ;;
                                 ha1b = MD5(CONCAT(NEW.username, '@', new_subscriber_domain, ':', new_subscriber_domain, ':', NEW.password))
                           WHERE username <=> OLD.username
                             AND domain <=> old_subscriber_domain;
-  END */;;
+  END 
+*/;;
 DELIMITER ;
 /*!50003 SET sql_mode              = @saved_sql_mode */ ;
 /*!50003 SET character_set_client  = @saved_cs_client */ ;
@@ -7142,7 +7217,8 @@ DELIMITER ;;
   DELETE FROM kamailio.fax_preferences WHERE subscriber_id <=> os_subscriber_id;
   DELETE FROM kamailio.fax_destinations WHERE subscriber_id <=> os_subscriber_id;
   DELETE FROM kamailio.trusted WHERE tag <=> OLD.uuid;
-  END */;;
+  END 
+*/;;
 DELIMITER ;
 /*!50003 SET sql_mode              = @saved_sql_mode */ ;
 /*!50003 SET character_set_client  = @saved_cs_client */ ;
@@ -7160,7 +7236,8 @@ DELIMITER ;;
 /*!50003 CREATE*/ /*!50017 DEFINER=`sipwise`@`localhost`*/ /*!50003 TRIGGER trusted_sources_insert AFTER INSERT ON voip_trusted_sources
 FOR EACH ROW
     INSERT INTO kamailio.trusted (src_ip, proto, from_pattern, tag)
-    VALUES (NEW.src_ip, NEW.protocol, NEW.from_pattern, NEW.uuid) */;;
+    VALUES (NEW.src_ip, NEW.protocol, NEW.from_pattern, NEW.uuid) 
+*/;;
 DELIMITER ;
 /*!50003 SET sql_mode              = @saved_sql_mode */ ;
 /*!50003 SET character_set_client  = @saved_cs_client */ ;
@@ -7180,7 +7257,8 @@ FOR EACH ROW
     UPDATE kamailio.trusted SET
         src_ip=NEW.src_ip, proto=NEW.protocol, from_pattern=NEW.from_pattern, tag=NEW.uuid
     WHERE
-        src_ip <=> OLD.src_ip and proto <=> OLD.protocol and from_pattern <=> OLD.from_pattern and tag <=> OLD.uuid */;;
+        src_ip <=> OLD.src_ip and proto <=> OLD.protocol and from_pattern <=> OLD.from_pattern and tag <=> OLD.uuid 
+*/;;
 DELIMITER ;
 /*!50003 SET sql_mode              = @saved_sql_mode */ ;
 /*!50003 SET character_set_client  = @saved_cs_client */ ;
@@ -7198,7 +7276,8 @@ DELIMITER ;;
 /*!50003 CREATE*/ /*!50017 DEFINER=`root`@`localhost`*/ /*!50003 TRIGGER trusted_sources_delete BEFORE DELETE ON voip_trusted_sources
 FOR EACH ROW
     DELETE FROM kamailio.trusted 
-    WHERE src_ip <=> OLD.src_ip and proto <=> OLD.protocol and from_pattern <=> OLD.from_pattern and tag <=> OLD.uuid */;;
+    WHERE src_ip <=> OLD.src_ip and proto <=> OLD.protocol and from_pattern <=> OLD.from_pattern and tag <=> OLD.uuid 
+*/;;
 DELIMITER ;
 /*!50003 SET sql_mode              = @saved_sql_mode */ ;
 /*!50003 SET character_set_client  = @saved_cs_client */ ;
@@ -7232,7 +7311,8 @@ DELIMITER ;;
   INSERT INTO kamailio.usr_preferences (uuid, username, domain, attribute, type, value)
                                 VALUES(subscriber_uuid, subscriber_username, subscriber_domain,
                                        attribute_name, attribute_type, NEW.value);
-  END */;;
+  END 
+*/;;
 DELIMITER ;
 /*!50003 SET sql_mode              = @saved_sql_mode */ ;
 /*!50003 SET character_set_client  = @saved_cs_client */ ;
@@ -7277,7 +7357,8 @@ DELIMITER ;;
                                  AND domain <=> old_subscriber_domain
                                  AND attribute <=> old_attribute_name
                                  AND value <=> OLD.value;
-  END */;;
+  END 
+*/;;
 DELIMITER ;
 /*!50003 SET sql_mode              = @saved_sql_mode */ ;
 /*!50003 SET character_set_client  = @saved_cs_client */ ;
@@ -7310,7 +7391,8 @@ DELIMITER ;;
                                         AND domain <=> subscriber_domain
                                         AND attribute <=> attribute_name
                                         AND value <=> OLD.value;
-  END */;;
+  END 
+*/;;
 DELIMITER ;
 /*!50003 SET sql_mode              = @saved_sql_mode */ ;
 /*!50003 SET character_set_client  = @saved_cs_client */ ;
@@ -7332,7 +7414,8 @@ DELIMITER ;;
        SET value = NEW.id
      WHERE id = NEW.preference_id;
 
-  END */;;
+  END 
+*/;;
 DELIMITER ;
 /*!50003 SET sql_mode              = @saved_sql_mode */ ;
 /*!50003 SET character_set_client  = @saved_cs_client */ ;
@@ -7354,7 +7437,8 @@ DELIMITER ;;
        SET value = ''
      WHERE id = OLD.preference_id;
 
-  END */;;
+  END 
+*/;;
 DELIMITER ;
 /*!50003 SET sql_mode              = @saved_sql_mode */ ;
 /*!50003 SET character_set_client  = @saved_cs_client */ ;
