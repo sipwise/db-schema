@@ -1,0 +1,3 @@
+USE billing;
+
+DROP VIEW IF EXISTS v_timezones;

@@ -11908,6 +11908,10 @@
       "v_subscriber_timezone" : {
          "VIEW_DEFINITION" : "select `sc`.`id` AS `contact_id`,`s`.`id` AS `subscriber_id`,`s`.`uuid` AS `uuid`,coalesce(`sc`.`timezone`,`cc`.`timezone`,`rc`.`timezone`,`t`.`name`) AS `name` from (((((((`billing`.`voip_subscribers` `s` left join `billing`.`contacts` `sc` on(`sc`.`id` = `s`.`contact_id`)) join `billing`.`contracts` `c` on(`c`.`id` = `s`.`contract_id`)) join `billing`.`contacts` `cc` on(`cc`.`id` = `c`.`contact_id`)) join `billing`.`resellers` `r` on(`r`.`id` = `cc`.`reseller_id`)) join `billing`.`contracts` `i` on(`i`.`id` = `r`.`contract_id`)) join `billing`.`contacts` `rc` on(`rc`.`id` = `i`.`contact_id`)) join `ngcp`.`timezone` `t`)",
          "key_col" : "v_subscriber_timezone"
+      },
+      "v_timezones" : {
+         "VIEW_DEFINITION" : "select `mysql`.`time_zone_name`.`Name` AS `name` from `mysql`.`time_zone_name` where `mysql`.`time_zone_name`.`Name` not in ('localtime','posixrules')",
+         "key_col" : "v_timezones"
       }
    }
 }

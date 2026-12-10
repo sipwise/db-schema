@@ -1,0 +1,6 @@
+USE billing;
+
+CREATE OR REPLACE VIEW v_timezones AS
+  SELECT Name AS name
+    FROM mysql.time_zone_name
+   WHERE Name NOT IN ('localtime', 'posixrules');
