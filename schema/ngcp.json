@@ -75,11 +75,11 @@
       "db_schema/site_id" : {
          "CHARACTER_SET_NAME" : null,
          "COLLATION_NAME" : null,
-         "COLUMN_DEFAULT" : "NULL",
+         "COLUMN_DEFAULT" : "1",
          "COLUMN_NAME" : "site_id",
          "COLUMN_TYPE" : "int(1) unsigned",
          "EXTRA" : "",
-         "IS_NULLABLE" : "YES",
+         "IS_NULLABLE" : "NO",
          "ORDINAL_POSITION" : 6,
          "TABLE_NAME" : "db_schema",
          "key_col" : "db_schema/site_id"
@@ -261,7 +261,7 @@
          "INDEX_NAME" : "rev_idx",
          "INDEX_TYPE" : "BTREE",
          "NON_UNIQUE" : 0,
-         "NULLABLE" : "YES",
+         "NULLABLE" : "",
          "SEQ_IN_INDEX" : 3,
          "SUB_PART" : null,
          "TABLE_NAME" : "db_schema",

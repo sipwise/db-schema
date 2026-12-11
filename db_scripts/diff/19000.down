@@ -1,0 +1,3 @@
+USE ngcp;
+
+ALTER TABLE db_schema MODIFY site_id int(1) unsigned DEFAULT NULL;

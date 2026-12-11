@@ -1098,6 +1098,41 @@ def get_node_dbconf() -> ConfigDict:
     return node_dbconf
 
 
+def fix_non_db_site_id() -> None:
+    """Sets the node's site_id on all db_schema rows of a non-db node.
+
+    Args:
+        None
+
+    Returns
+        None
+
+    """
+    if config.node_roles.get('ngcp_is_db') is True:
+        return
+    ensure_db_conn()
+    if not check_column_exists('site_id'):
+        return
+
+    # fix possible site_id = 1 of non-db nodes set by 19000.up script
+    site_id = int(config.node_roles.get('ngcp_site_id') or 1)
+    with config.db_conn.cursor() as cursor:
+        updated = cursor.execute(f"""
+            UPDATE IGNORE {config.db_schema_table}
+               SET site_id = %s,
+                   applied_at = applied_at
+             WHERE site_id IS NULL OR site_id <> %s
+        """, (site_id, site_id))
+        deleted = cursor.execute(f"""
+            DELETE FROM {config.db_schema_table}
+             WHERE site_id IS NULL OR site_id <> %s
+        """, site_id)
+    config.db_conn.commit()
+
+    if updated or deleted:
+        config.db_schema = get_db_schema()
+
+
 def get_db_schema() -> DBSchema:
     """Fetches db schema.
 
@@ -1382,9 +1417,6 @@ def apply_up_script(script_name: str, revision: int) -> int:
     site_id = int(config.node_roles.get('ngcp_site_id') or 1)
     common_site_id = 0
 
-    node_roles = config.node_roles
-    is_db_role = node_roles.get('ngcp_is_db') is True
-
     if revision in db_schema:
         revision_in_db_schema = True
         if site_id in db_schema[revision]:
@@ -1426,7 +1458,7 @@ def apply_up_script(script_name: str, revision: int) -> int:
         ensure_db_conn()
         if not config.batch_mode:
             with config.db_conn.cursor() as cursor:
-                if is_db_role and check_column_exists('site_id'):
+                if check_column_exists('site_id'):
                     cursor.execute(f"""
                     INSERT INTO {config.db_schema_table}
                     (revision, node, site_id) VALUES (%s, %s, %s)
@@ -1440,7 +1472,7 @@ def apply_up_script(script_name: str, revision: int) -> int:
             config._script_was_applied = True
         else:
             sql = ''
-            if is_db_role and check_column_exists('site_id'):
+            if check_column_exists('site_id'):
                 sql = c_str(f"""
                     INSERT INTO {config.db_schema_table}
                     (revision, node, site_id)
@@ -1460,8 +1492,11 @@ def apply_up_script(script_name: str, revision: int) -> int:
 
         config._post_set_release_for_revisions.append(revision)
 
-        if is_db_role and not check_column_exists('site_id'):
+        if not check_column_exists('site_id'):
             config._post_set_site_id_for_revisions.append(revision)
+        elif not config.batch_mode:
+            # the rows of this run need it before 19000 converts NULL rows
+            post_set_site_id_for_applied_revisions()
 
         if revision not in db_schema:
             db_schema[revision] = {}
@@ -1650,12 +1685,10 @@ def post_set_release_for_applied_revisions() -> None:
         return
 
     node_name = config.node_name
-    node_roles = config.node_roles
-    is_db_role = node_roles.get('ngcp_is_db') is True
     release = getattr(config, 'set_release', config.ngcp_version)
     cursor: pymysql.cursors.Cursor = config.db_conn.cursor()
 
-    if is_db_role and check_column_exists('site_id'):
+    if check_column_exists('site_id'):
         site_id = int(config.node_roles.get('ngcp_site_id') or 1)
         post_set_revisions = config._post_set_release_for_revisions
         cursor.execute(f"""
@@ -1712,6 +1745,7 @@ def post_set_site_id_for_applied_revisions() -> None:
            SET site_id = '{site_id}',
                applied_at = applied_at
          WHERE site_id IS NULL
+           AND node = '{config.node_name}'
            AND revision IN ({
             ','.join(str(x) for x in config._post_set_site_id_for_revisions)
          })
@@ -1719,6 +1753,7 @@ def post_set_site_id_for_applied_revisions() -> None:
 
     cursor.close()
     config.db_conn.commit()
+    config._post_set_site_id_for_revisions.clear()
 
 
 def sync_ro_db() -> None:
@@ -2068,6 +2103,7 @@ def main() -> None:
             check_active_node()
             check_and_show_prompt()
             revisions = get_revisions()
+            fix_non_db_site_id()
             apply_revisions(revisions)
             sync_ro_db()
             log('done in %.2fs.' % (time.time()-started_at))

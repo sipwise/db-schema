@@ -1,0 +1,14 @@
+USE ngcp;
+
+-- a NULL site_id row counts for every site, so keep it for each site in use
+INSERT IGNORE INTO db_schema (revision, node, applied_at, `release`, site_id)
+SELECT n.revision, n.node, n.applied_at, n.`release`, s.site_id
+  FROM db_schema n
+  JOIN (SELECT DISTINCT site_id FROM db_schema WHERE site_id IS NOT NULL) s
+ WHERE n.site_id IS NULL;
+
+UPDATE IGNORE db_schema SET site_id = 1, applied_at = applied_at WHERE site_id IS NULL;
+-- the NULL rows left duplicate an existing row
+DELETE FROM db_schema WHERE site_id IS NULL;
+
+ALTER TABLE db_schema MODIFY site_id int(1) unsigned NOT NULL DEFAULT 1;
